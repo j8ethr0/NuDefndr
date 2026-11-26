@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Documents & IDs detection (v2.6.9)
+// Transparency Repository - Documents & IDs detection (v2.7.0)
 
 import Foundation
 import Vision

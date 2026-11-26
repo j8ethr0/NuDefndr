@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Key derivation primitives (v2.6.9)
+// Transparency Repository - Key derivation primitives (v2.7.0)
 
 import Foundation
 import Security

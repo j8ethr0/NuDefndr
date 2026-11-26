@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - In-app FAQ renderer (v2.6.9)
+// Transparency Repository - In-app FAQ renderer (v2.7.0)
 
 import SwiftUI
 import WebKit

@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Lock Screen camera inbox (v2.6.9)
+// Transparency Repository - Lock Screen camera inbox (v2.7.0)
 
 import Foundation
 import LockedCameraCapture
@@ -7,6 +7,13 @@ import LockedCameraCapture
 protocol LockedCaptureSource: Sendable {
     func sessionDirectories() -> [URL]
     func release(_ directory: URL) async
+    func origin(of directory: URL) -> VaultManager.LockedCaptureOrigin
+    func purgeResidue() -> Bool
+}
+
+extension LockedCaptureSource {
+    func origin(of directory: URL) -> VaultManager.LockedCaptureOrigin { .lockScreen }
+    func purgeResidue() -> Bool { true }
 }
 
 struct SystemLockedCaptureSource: LockedCaptureSource {
@@ -21,6 +28,46 @@ struct SystemLockedCaptureSource: LockedCaptureSource {
             AppLogger.vault.debug("Lock Screen capture: could not release a session: \(error.localizedDescription, privacy: .public)")
         }
     }
+}
+
+struct SharedInboxCaptureSource: LockedCaptureSource {
+    func sessionDirectories() -> [URL] {
+        guard let directory = SharedVaultInbox.directory,
+              FileManager.default.fileExists(atPath: directory.path) else { return [] }
+        return [directory]
+    }
+
+    func release(_ directory: URL) async {
+        SharedVaultInbox.removeAbandonedParts(in: directory)
+        SharedVaultInbox.removeIfEmpty(directory)
+    }
+
+    func origin(of directory: URL) -> VaultManager.LockedCaptureOrigin { .shareSheet }
+
+    func purgeResidue() -> Bool { SharedVaultInbox.removeInbox() }
+}
+
+struct AllCaptureSources: LockedCaptureSource {
+    private let system = SystemLockedCaptureSource()
+    private let shared = SharedInboxCaptureSource()
+
+    func sessionDirectories() -> [URL] {
+        system.sessionDirectories() + shared.sessionDirectories()
+    }
+
+    func release(_ directory: URL) async {
+        if SharedVaultInbox.isInbox(directory) {
+            await shared.release(directory)
+        } else {
+            await system.release(directory)
+        }
+    }
+
+    func origin(of directory: URL) -> VaultManager.LockedCaptureOrigin {
+        SharedVaultInbox.isInbox(directory) ? shared.origin(of: directory) : system.origin(of: directory)
+    }
+
+    func purgeResidue() -> Bool { shared.purgeResidue() }
 }
 
 enum LockedCaptureInbox {
@@ -100,5 +147,21 @@ enum LockedCaptureInbox {
             values.isExcludedFromBackup = true
             try? url.setResourceValues(values)
         }
+    }
+
+    @discardableResult
+    static func deleteAllCaptures(in directories: [URL]) -> Bool {
+        let fm = FileManager.default
+        var allGone = true
+        for directory in directories {
+            guard let names = try? fm.contentsOfDirectory(atPath: directory.path) else {
+                if fm.fileExists(atPath: directory.path) { allGone = false }
+                continue
+            }
+            for name in names where name.hasSuffix("." + LockedCaptureFormat.fileExtension) {
+                if !discard(directory.appendingPathComponent(name)) { allGone = false }
+            }
+        }
+        return allGone
     }
 }

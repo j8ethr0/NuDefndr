@@ -4,6 +4,45 @@ All notable changes to NuDefndr releases and this transparency repository.
 
 ---
 
+## 2026-11-23 – Version 2.7.0
+
+Save to Vault from any app's share sheet, sealed before the photo leaves the sheet, and a new look for the free theme.
+
+**Share to Vault**
+
+- **Save to Vault in the share sheet.** Share photos to NuDefndr from any app and choose SAVE TO VAULT. They are encrypted at once and appear in the vault the next time it is unlocked.
+- **Sealed with HPKE to a key only the vault can open.** The share sheet holds a public key and nothing else (X25519, HKDF-SHA256, ChaCha20-Poly1305), so it can write a sealed photo but never read one back.
+- **Every shared photo enters the vault the way every other photo does:** metadata removed by `MetadataStrip`, then sealed to its own record with complete file protection.
+- **Waiting photos are written with complete file protection** and kept out of device backups. Each one is written whole and then moved into place.
+
+**Vault**
+
+- **The vault locks again each time you leave it.** Re-lock After Each Visit in Settings is the switch.
+- **A photo counts as saved once the vault index is written.** An import that stops short of that leaves no file behind.
+
+**Redaction**
+
+- **High Quality keeps redacted photos sharp at up to 12 megapixels.**
+- **If a redacted copy cannot be produced, nothing is shared.**
+
+**Everywhere else**
+
+- **Essential, the free theme, has a new look** in light and dark.
+- **Before You Send takes on your theme.**
+- **The share check names the place a photo gives away**, from a town list inside the app; nothing is looked up online.
+- **Home shows how many photos carry a location** and the places they reveal, on the free tier too.
+- **Manage Subscription in Settings opens inside the app.**
+- Smaller refinements throughout.
+
+**This repository**
+
+- `Sources/ShareToVault/SharedVaultInbox.swift` is the share sheet's sealing path and the inbox its photos wait in.
+- `Sources/LockScreenCamera/LockedCaptureFormat.swift`, `Sources/LockScreenCamera/LockedCaptureInbox.swift`, `Sources/Vault/VaultIntake.swift`, `Sources/Privacy/MetadataStrip.swift` and `Sources/Purchases/PurchaseManager.swift` are updated to the shipping code. All source headers read v2.7.0.
+
+As always: all scanning, detection, encryption and stripping happen locally. No photo, scan result, audit entry or vault item is transmitted.
+
+---
+
 ## 2026-11-14 – Version 2.6.9
 
 A Vault Camera on the Lock Screen that seals each photo as it is taken, and vault albums and labels sealed under the vault key.

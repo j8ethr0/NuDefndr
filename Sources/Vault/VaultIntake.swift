@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Vault intake: metadata strip, seal and write (v2.6.9)
+// Transparency Repository - Vault intake: metadata strip, seal and write (v2.7.0)
 
 import Foundation
 import CryptoKit
@@ -44,6 +44,11 @@ extension VaultManager {
                          dateAdded: dateAdded)
     }
 
+    enum LockedCaptureOrigin: Sendable {
+        case lockScreen
+        case shareSheet
+    }
+
     enum LockedCaptureIntake: Equatable {
         case stored
         case alreadyStored
@@ -53,7 +58,8 @@ extension VaultManager {
     }
 
     func ingestLockedCapture(_ payload: LockedCaptureFormat.Payload,
-                             wipeEpoch expectedEpoch: Int? = nil) async -> LockedCaptureIntake {
+                             wipeEpoch expectedEpoch: Int? = nil,
+                             origin: LockedCaptureOrigin = .lockScreen) async -> LockedCaptureIntake {
         retryIndexLoadIfNeeded()
         let epoch = expectedEpoch ?? wipeEpoch
         guard opensLockScreenCaptures, wipeEpoch == epoch, let key = encryptionKey,
@@ -96,11 +102,20 @@ extension VaultManager {
             try? FileManager.default.removeItem(at: dir.appendingPathComponent(item.encryptedFileName))
             return .failed
         }
-        AuditLogManager.shared.log(
-            .photoCaptured,
-            message: "Photo captured from the Lock Screen",
-            metadata: ["photo_id": item.id.uuidString, "source": "lock_screen"]
-        )
+        switch origin {
+        case .lockScreen:
+            AuditLogManager.shared.log(
+                .photoCaptured,
+                message: "Photo captured from the Lock Screen",
+                metadata: ["photo_id": item.id.uuidString, "source": "lock_screen"]
+            )
+        case .shareSheet:
+            AuditLogManager.shared.log(
+                .photoQuarantined,
+                message: "Photo saved to the vault from the share sheet",
+                metadata: ["photo_id": item.id.uuidString, "source": "share_sheet"]
+            )
+        }
         return .stored
     }
 }

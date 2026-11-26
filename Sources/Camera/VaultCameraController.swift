@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Vault camera capture session (v2.6.9)
+// Transparency Repository - Vault camera capture session (v2.7.0)
 
 import AVFoundation
 import UIKit

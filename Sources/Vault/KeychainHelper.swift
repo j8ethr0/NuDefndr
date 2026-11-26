@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Vault key storage (v2.6.9)
+// Transparency Repository - Vault key storage (v2.7.0)
 
 import Foundation
 import Security

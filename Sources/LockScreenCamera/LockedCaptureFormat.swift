@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Lock Screen camera sealed capture format (HPKE) (v2.6.9)
+// Transparency Repository - Lock Screen camera sealed capture format (HPKE) (v2.7.0)
 
 import CryptoKit
 import Foundation
@@ -39,6 +39,16 @@ enum LockedCaptureFormat {
                      captureID: UUID = UUID(),
                      to publicKey: Data,
                      keyID: Data) throws -> (captureID: UUID, blob: Data) {
+        let parts = try sealParts(imageData: imageData, capturedAt: capturedAt, captureID: captureID,
+                                  to: publicKey, keyID: keyID)
+        return (parts.captureID, parts.header + parts.ciphertext)
+    }
+
+    static func sealParts(imageData: Data,
+                          capturedAt: Date,
+                          captureID: UUID = UUID(),
+                          to publicKey: Data,
+                          keyID: Data) throws -> (captureID: UUID, header: Data, ciphertext: Data) {
         guard keyID.count == keyIDLength,
               let recipient = try? Curve25519.KeyAgreement.PublicKey(rawRepresentation: publicKey) else {
             throw FormatError.badKey
@@ -60,7 +70,7 @@ enum LockedCaptureFormat {
         plaintext.append(imageData)
 
         let ciphertext = try sender.seal(plaintext, authenticating: header)
-        return (captureID, header + ciphertext)
+        return (captureID, header, ciphertext)
     }
 
     static func header(of blob: Data) throws -> Header {

@@ -1,17 +1,35 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Metadata stripping for the vault and clean sharing (v2.6.9)
+// Transparency Repository - Metadata stripping for the vault and clean sharing (v2.7.0)
 
 import Foundation
 import ImageIO
+@preconcurrency import CoreFoundation
 
 enum MetadataStrip {
+    struct Coordinate: Equatable, Sendable {
+        let latitude: Double
+        let longitude: Double
+    }
+
     struct Disclosure: Equatable {
         var hasLocation = false
+        var coordinate: Coordinate?
         var camera: String?
         var taken: Date?
         var hasOther = false
 
         var isEmpty: Bool { !hasLocation && camera == nil && taken == nil && !hasOther }
+    }
+
+    static func coordinate(in gps: [CFString: Any]) -> Coordinate? {
+        guard let latitude = (gps[kCGImagePropertyGPSLatitude] as? NSNumber)?.doubleValue,
+              let longitude = (gps[kCGImagePropertyGPSLongitude] as? NSNumber)?.doubleValue,
+              latitude.isFinite, longitude.isFinite,
+              abs(latitude) <= 90, abs(longitude) <= 180 else { return nil }
+        let south = (gps[kCGImagePropertyGPSLatitudeRef] as? String)?.uppercased() == "S"
+        let west = (gps[kCGImagePropertyGPSLongitudeRef] as? String)?.uppercased() == "W"
+        return Coordinate(latitude: south ? -abs(latitude) : latitude,
+                          longitude: west ? -abs(longitude) : longitude)
     }
 
     static func disclosure(at url: URL) -> Disclosure {
@@ -30,6 +48,7 @@ enum MetadataStrip {
 
         return Disclosure(
             hasLocation: gps?[kCGImagePropertyGPSLatitude] != nil || gps?[kCGImagePropertyGPSLongitude] != nil,
+            coordinate: gps.flatMap(coordinate(in:)),
             camera: [model, lens].compactMap { $0 }.first { !$0.isEmpty },
             taken: stamp.flatMap { exifDateFormatter.date(from: $0) },
             hasOther: !isClean(source)

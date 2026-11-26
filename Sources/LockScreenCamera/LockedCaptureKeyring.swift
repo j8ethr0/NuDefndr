@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Lock Screen camera keyring, sealed under the vault key (v2.6.9)
+// Transparency Repository - Lock Screen camera keyring, sealed under the vault key (v2.7.0)
 
 import CryptoKit
 import Foundation

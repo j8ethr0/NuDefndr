@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - On-device sensitive content analysis (v2.6.9)
+// Transparency Repository - On-device sensitive content analysis (v2.7.0)
 
 import Foundation
 import SensitiveContentAnalysis

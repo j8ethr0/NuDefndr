@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Subscription entitlements (v2.6.9)
+// Transparency Repository - Subscription entitlements (v2.7.0)
 
 import Foundation
 import StoreKit
@@ -144,11 +144,14 @@ class PurchaseManager: ObservableObject {
     }
 
     private static let emptyReadsKey = "proEntitlementEmptyReads"
+    private static let emptyReadAtKey = "proEntitlementEmptyReadAt"
+    private static let emptyReadSpacing: TimeInterval = 60 * 60
 
     private func mayDemote(given snapshot: EntitlementSnapshot, authoritative: Bool) async -> Bool {
         let defaults = UserDefaults.standard
         guard !snapshot.isPro, ProEntitlementCache.isPro else {
             defaults.removeObject(forKey: Self.emptyReadsKey)
+            defaults.removeObject(forKey: Self.emptyReadAtKey)
             return true
         }
         let app = UIApplication.shared
@@ -161,6 +164,13 @@ class PurchaseManager: ObservableObject {
             return false
         }
         if authoritative { return true }
+        let now = Date().timeIntervalSince1970
+        let lastCounted = defaults.double(forKey: Self.emptyReadAtKey)
+        if lastCounted > 0, abs(now - lastCounted) < Self.emptyReadSpacing {
+            logger.info("Empty entitlement read soon after the last one; counted once, keeping Pro.")
+            return false
+        }
+        defaults.set(now, forKey: Self.emptyReadAtKey)
         let emptyReads = defaults.integer(forKey: Self.emptyReadsKey) + 1
         defaults.set(emptyReads, forKey: Self.emptyReadsKey)
         guard emptyReads >= 2 else {
