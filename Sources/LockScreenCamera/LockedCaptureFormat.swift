@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Lock Screen camera sealed capture format (HPKE) (v2.7.0)
+// Transparency Repository - Lock Screen camera sealed capture format (HPKE) (v2.7.1)
 
 import CryptoKit
 import Foundation

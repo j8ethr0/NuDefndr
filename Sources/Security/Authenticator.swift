@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - App Lock authentication and grace rule (v2.7.0)
+// Transparency Repository - App Lock authentication and grace rule (v2.7.1)
 
 import Foundation
 import LocalAuthentication

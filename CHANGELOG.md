@@ -4,6 +4,36 @@ All notable changes to NuDefndr releases and this transparency repository.
 
 ---
 
+## 2026-12-01 – Version 2.7.1
+
+Flagged photos on one screen, and a Home that puts the next thing to do first.
+
+**Review**
+
+- **Flagged photos open on one screen.** Tap photos to choose them, then delete, vault, redact or mark them safe.
+- **Tap a scan result to open the photos it flagged.**
+
+**Home**
+
+- **REVIEW takes the lit band while photos are waiting.**
+- **Home's globe faces your places and stays where you left it.**
+
+**Vault**
+
+- **A photo is kept in the vault once.** Adding one the vault already holds leaves the vault as it is.
+
+**Everywhere else**
+
+- Smaller refinements throughout.
+
+**This repository**
+
+- All source headers read v2.7.1.
+
+As always: all scanning, detection, encryption and stripping happen locally. No photo, scan result, audit entry or vault item is transmitted.
+
+---
+
 ## 2026-11-23 – Version 2.7.0
 
 Save to Vault from any app's share sheet, sealed before the photo leaves the sheet, and a new look for the free theme.

@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Sealed album and label sidecar (v2.7.0)
+// Transparency Repository - Sealed album and label sidecar (v2.7.1)
 
 import CryptoKit
 import Foundation

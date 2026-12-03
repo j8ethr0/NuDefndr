@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Lock Screen camera inbox (v2.7.0)
+// Transparency Repository - Lock Screen camera inbox (v2.7.1)
 
 import Foundation
 import LockedCameraCapture

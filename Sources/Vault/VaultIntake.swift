@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Vault intake: metadata strip, seal and write (v2.7.0)
+// Transparency Repository - Vault intake: metadata strip, seal and write (v2.7.1)
 
 import Foundation
 import CryptoKit

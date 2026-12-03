@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Scan result model (v2.7.0)
+// Transparency Repository - Scan result model (v2.7.1)
 
 import Foundation
 import Photos

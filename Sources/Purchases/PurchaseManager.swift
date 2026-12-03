@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Subscription entitlements (v2.7.0)
+// Transparency Repository - Subscription entitlements (v2.7.1)
 
 import Foundation
 import StoreKit

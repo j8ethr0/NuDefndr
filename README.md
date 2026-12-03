@@ -1,6 +1,6 @@
 # NuDefndr - Transparency Repository
 
-![Version](https://img.shields.io/badge/version-2.7.0-blue)
+![Version](https://img.shields.io/badge/version-2.7.1-blue)
 ![Platform](https://img.shields.io/badge/iOS-18%2B-black)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Languages](https://img.shields.io/badge/languages-4-orange)
@@ -16,9 +16,9 @@ Privacy-first iOS app for detecting sensitive content using Apple's on-device ML
 
 ## Latest Update
 
-**2026-11-23 – Version 2.7.0**
+**2026-12-01 – Version 2.7.1**
 
-Save to Vault from any app's share sheet, sealed before the photo leaves the sheet, and a new look for the free theme. See [CHANGELOG.md](CHANGELOG.md) for full version history and transparency repository updates.
+Flagged photos on one screen, and a Home that puts the next thing to do first. See [CHANGELOG.md](CHANGELOG.md) for full version history and transparency repository updates.
 
 ---
 

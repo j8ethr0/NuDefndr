@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - PIN credential storage (v2.7.0)
+// Transparency Repository - PIN credential storage (v2.7.1)
 
 import Foundation
 import CryptoKit

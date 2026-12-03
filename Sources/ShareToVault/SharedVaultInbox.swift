@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Share to Vault: photos sealed in the share sheet for the vault (v2.7.0)
+// Transparency Repository - Share to Vault: photos sealed in the share sheet for the vault (v2.7.1)
 
 import Foundation
 import ImageIO

@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Metadata stripping for the vault and clean sharing (v2.7.0)
+// Transparency Repository - Metadata stripping for the vault and clean sharing (v2.7.1)
 
 import Foundation
 import ImageIO

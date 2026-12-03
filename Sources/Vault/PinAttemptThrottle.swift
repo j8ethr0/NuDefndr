@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - PIN attempt throttle (v2.7.0)
+// Transparency Repository - PIN attempt throttle (v2.7.1)
 
 import Foundation
 import os

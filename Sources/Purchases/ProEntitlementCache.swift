@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - Pro entitlement cache (v2.7.0)
+// Transparency Repository - Pro entitlement cache (v2.7.1)
 
 import Foundation
 

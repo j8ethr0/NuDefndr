@@ -1,5 +1,5 @@
 // NuDefndr - nudefndr.com
-// Transparency Repository - In-app FAQ, read from the app bundle (v2.7.0)
+// Transparency Repository - In-app FAQ, read from the app bundle (v2.7.1)
 
 import Foundation
 import SwiftUI
